@@ -1,0 +1,60 @@
+import { appConfig } from '../config/app.config.js'
+
+const priceFormatter = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: appConfig.currency,
+  maximumFractionDigits: 0,
+})
+
+export const rupiah = (value) => priceFormatter.format(value)
+export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
+export const adminNumber = /^[1-9]\d{7,14}$/.test(appConfig.whatsappNumber) ? appConfig.whatsappNumber : ''
+export const contactUrl = adminNumber ? `https://wa.me/${adminNumber}` : ''
+export const instagramUrl = appConfig.instagramUrl.startsWith('https://') ? appConfig.instagramUrl : ''
+export const maxQuantity = 99
+
+const dateParts = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+
+export function todayInJakarta() {
+  const parts = Object.fromEntries(dateParts.formatToParts(new Date()).map(({ type, value }) => [type, value]))
+  return `${parts.year}-${parts.month}-${parts.day}`
+}
+
+export function optionsFor(product) {
+  return product.variants?.length ? product.variants : [{ id: '', name: '', price: product.price }]
+}
+
+export function orderMessage({ name, phone, date, time, method, address, notes }, items, total) {
+  const dateLabel = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+  const products = items.flatMap(({ product, option, quantity, subtotal }, index) => [
+    `${index + 1}. ${product.name}${option.name ? ` (${option.name})` : ''}`,
+    `   Jumlah: ${quantity}`,
+    `   Harga: ${rupiah(option.price)} × ${quantity} = ${rupiah(subtotal)}`,
+  ])
+
+  return [
+    `Halo ${appConfig.businessName}, saya ingin memesan buket.`,
+    '',
+    '*DETAIL PEMESANAN*',
+    `Nama: ${name}`,
+    ...(phone ? [`Nomor WhatsApp: ${phone}`] : []),
+    '',
+    '*PRODUK*',
+    ...products,
+    '',
+    `*TOTAL PRODUK: ${rupiah(total)}*`,
+    '',
+    `Tanggal Dibutuhkan: ${dateLabel}`,
+    ...(time ? [`Waktu: ${time.replace(':', '.')} WIB`] : []),
+    `Metode Penerimaan: ${method === 'delivery' ? 'Delivery / Pengiriman' : 'Pickup / Ambil sendiri'}`,
+    ...(method === 'delivery' ? [`Alamat: ${address}`] : []),
+    ...(notes ? ['', 'Catatan:', notes] : []),
+    '',
+    'Terima kasih.',
+  ].join('\n')
+}

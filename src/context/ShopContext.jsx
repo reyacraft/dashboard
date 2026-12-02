@@ -1,0 +1,137 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { asset, maxQuantity, optionsFor } from '../lib/shop.js'
+
+const ShopContext = createContext(null)
+const cartKey = 'florist-shop-cart-v1'
+
+export function itemKey(productId, variantId = '') {
+  return JSON.stringify([productId, variantId])
+}
+
+function readCart() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(cartKey) ?? '[]')
+    if (!Array.isArray(entries)) return []
+
+    const unique = new Map()
+    for (const entry of entries) {
+      if (!Number.isInteger(entry?.product_id) || !Number.isInteger(entry.quantity) || entry.quantity < 1) continue
+      const variantId = typeof entry.variant_id === 'string' ? entry.variant_id : ''
+      const key = itemKey(entry.product_id, variantId)
+      unique.set(key, {
+        product_id: entry.product_id,
+        variant_id: variantId,
+        quantity: Math.min(maxQuantity, entry.quantity + (unique.get(key)?.quantity ?? 0)),
+      })
+    }
+    return [...unique.values()]
+  } catch {
+    return []
+  }
+}
+
+export function resolveCart(cart, products) {
+  const byId = new Map(products.map((product) => [product.id, product]))
+
+  return cart.map((entry) => {
+    const product = byId.get(entry.product_id)
+    const options = product ? optionsFor(product) : []
+    const option = entry.variant_id ? options.find(({ id }) => id === entry.variant_id) : options[0]
+    const available = Boolean(product?.is_available && option)
+    return {
+      key: itemKey(entry.product_id, entry.variant_id),
+      product,
+      option,
+      quantity: entry.quantity,
+      available,
+      subtotal: available ? option.price * entry.quantity : 0,
+    }
+  })
+}
+
+export const sumCart = (items) => items.reduce((total, item) => total + item.subtotal, 0)
+
+export function ShopProvider({ children }) {
+  const [products, setProducts] = useState(null)
+  const [catalogError, setCatalogError] = useState(false)
+  const [cart, setCart] = useState(readCart)
+  const [notice, setNotice] = useState(null)
+  const pendingCatalog = useRef(null)
+  const dismissNotice = useCallback(() => setNotice(null), [])
+
+  const refreshProducts = useCallback(() => {
+    if (pendingCatalog.current) return pendingCatalog.current
+    setCatalogError(false)
+    const request = fetch(asset('data/products.json'), { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) throw new Error('Katalog tidak tersedia')
+        return response.json()
+      })
+      .then((updatedProducts) => {
+        if (!Array.isArray(updatedProducts)) throw new Error('Format katalog tidak valid')
+        setProducts(updatedProducts)
+        return updatedProducts
+      })
+      .catch((error) => {
+        setCatalogError(true)
+        throw error
+      })
+      .finally(() => {
+        pendingCatalog.current = null
+      })
+    pendingCatalog.current = request
+    return request
+  }, [])
+
+  useEffect(() => {
+    refreshProducts().catch(() => {})
+  }, [refreshProducts])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(cartKey, JSON.stringify(cart))
+    } catch {
+      // Keep the session cart usable when browser storage is unavailable.
+    }
+  }, [cart])
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = setTimeout(() => setNotice(null), 4200)
+    return () => clearTimeout(timer)
+  }, [notice])
+
+  function addItem(product, option, quantity, showNotice = true) {
+    if (!product.is_available) return
+    const key = itemKey(product.id, option.id)
+    setCart((current) => {
+      const existing = current.find((entry) => itemKey(entry.product_id, entry.variant_id) === key)
+      if (!existing) return [...current, { product_id: product.id, variant_id: option.id, quantity }]
+      return current.map((entry) => entry === existing
+        ? { ...entry, quantity: Math.min(maxQuantity, entry.quantity + quantity) }
+        : entry)
+    })
+    if (showNotice) setNotice({ name: product.name })
+  }
+
+  function changeItem(key, quantity) {
+    setCart((current) => current.flatMap((entry) => {
+      if (itemKey(entry.product_id, entry.variant_id) !== key) return [entry]
+      if (quantity < 1) return []
+      return [{ ...entry, quantity: Math.min(maxQuantity, quantity) }]
+    }))
+  }
+
+  const items = useMemo(() => resolveCart(cart, products ?? []), [cart, products])
+  const value = {
+    products, catalogError, refreshProducts,
+    cart, items, total: sumCart(items),
+    count: cart.reduce((count, entry) => count + entry.quantity, 0),
+    addItem, changeItem, clearCart: () => setCart([]),
+    notice, dismissNotice,
+  }
+
+  return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>
+}
+
+export const useShop = () => useContext(ShopContext)

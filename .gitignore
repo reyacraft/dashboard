@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.npm-cache/
+.tooling/
+.env*
+!.env.example
+*.local
+npm-debug.log*

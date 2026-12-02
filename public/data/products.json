@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "name": "Mawar Blush",
+    "slug": "mawar-blush",
+    "category": "flower-bouquet",
+    "price": 185000,
+    "description": "Mawar blush, lisianthus krem, dan balutan merah muda yang lembut.",
+    "details": "Mawar taman bernuansa blush dirangkai bersama lisianthus krem dan dedaunan ringan. Kertas matte dan pita satin menonjolkan tekstur kelopak, cocok untuk ulang tahun, anniversary, atau ucapan terima kasih.",
+    "images": ["assets/products/mawar-blush.webp", "assets/products/mawar-blush-detail.webp"],
+    "image_alt": "Buket mawar merah muda dan lisianthus krem dengan pita satin",
+    "is_available": true,
+    "is_featured": true,
+    "badge": "Best Seller",
+    "variants": [
+      { "id": "signature", "name": "Signature", "price": 185000 },
+      { "id": "grand", "name": "Grand", "price": 265000 }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Hari Kelulusan",
+    "slug": "hari-kelulusan",
+    "category": "graduation-bouquet",
+    "price": 145000,
+    "description": "Bunga matahari cerah, wrapping lilac, dan aksen topi toga.",
+    "details": "Bunga matahari menjadi pusat rangkaian ini, dilengkapi aksen topi toga dan pembungkus lilac. Sisipkan nama dan pesan untuk wisudawan melalui catatan pesanan.",
+    "images": ["assets/products/hari-kelulusan.webp"],
+    "image_alt": "Buket wisuda bunga matahari dengan aksen topi toga dan kertas lilac",
+    "is_available": true,
+    "is_featured": true,
+    "badge": "Favorit Wisuda"
+  },
+  {
+    "id": 3,
+    "name": "Tulip Ivory",
+    "slug": "tulip-ivory",
+    "category": "artificial-flower",
+    "price": 165000,
+    "description": "Tulip ivory artifisial dengan aksen eucalyptus dan wrapping sage.",
+    "details": "Tulip artifisial rona ivory dipadukan dengan eucalyptus dalam balutan sage. Rangkaian ini bisa disimpan sebagai dekorasi setelah momen perayaan.",
+    "images": ["assets/products/tulip-ivory.webp"],
+    "image_alt": "Buket tulip ivory dengan eucalyptus dan pembungkus sage",
+    "is_available": true,
+    "is_featured": true,
+    "badge": "Koleksi Baru"
+  },
+  {
+    "id": 4,
+    "name": "Hadiah Berlapis",
+    "slug": "hadiah-berlapis",
+    "category": "money-bouquet",
+    "price": 130000,
+    "description": "Lipatan uang, mawar lembut, dan pita warna burgundy.",
+    "details": "Buket uang dengan susunan kipas yang dipadukan dengan mawar dan bunga kecil. Harga mencakup jasa rangkai dan pembungkus. Nominal uang dibicarakan dengan admin saat konfirmasi.",
+    "images": ["assets/products/hadiah-berlapis.webp"],
+    "image_alt": "Buket lipatan uang dengan mawar dan pita burgundy",
+    "is_available": true,
+    "is_featured": false
+  },
+  {
+    "id": 5,
+    "name": "Manis Untukmu",
+    "slug": "manis-untukmu",
+    "category": "snack-bouquet",
+    "price": 115000,
+    "description": "Cokelat dan biskuit pilihan dalam balutan krem dengan pita cokelat.",
+    "details": "Cokelat dan biskuit ditata menjadi rangkaian hadiah dengan kertas krem. Cantumkan preferensi camilan atau informasi alergi di catatan agar admin dapat mendiskusikan pilihannya.",
+    "images": ["assets/products/manis-untukmu.webp"],
+    "image_alt": "Buket cokelat dan biskuit berbalut kertas krem",
+    "is_available": true,
+    "is_featured": false
+  },
+  {
+    "id": 6,
+    "name": "Rangkai Sesukamu",
+    "slug": "rangkai-sesukamu",
+    "category": "custom-bouquet",
+    "price": 225000,
+    "description": "Pilih nuansa warna dan detail sesuai momen yang ingin kamu rayakan.",
+    "details": "Ceritakan warna, bunga, dan suasana yang kamu inginkan di catatan pesanan. Admin akan membahas pilihan bahan, ukuran, dan harga akhir sebelum buket dirangkai.",
+    "images": ["assets/products/rangkai-sesukamu.webp"],
+    "image_alt": "Buket custom bunga warna peach, pink, dan lilac dengan balutan ivory",
+    "is_available": true,
+    "is_featured": false,
+    "badge": "Custom"
+  }
+]
