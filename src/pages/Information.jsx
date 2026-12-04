@@ -2,7 +2,7 @@ import { Flower2, Instagram, MapPin, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageIntro, usePageTitle } from '../components/Layout.jsx'
 import { appConfig } from '../config/app.config.js'
-import { adminNumber, asset, contactUrl, instagramUrl } from '../lib/shop.js'
+import { adminNumber, asset, contactUrl, instagramUrl, pagesDemo } from '../lib/shop.js'
 
 export function About() {
   usePageTitle('Tentang kami')
@@ -16,7 +16,9 @@ export function About() {
           <p className="eyebrow"><Flower2 size={16} /> Buket bunga & hadiah</p>
           <h2>Hadiah yang terasa personal</h2>
           <p>{appConfig.businessName} menawarkan buket untuk berbagai momen, dari rangkaian bunga segar sampai buket wisuda, camilan, dan desain custom.</p>
-          <p>Pilih buket dari katalog dan tambahkan ucapan atau preferensi warna saat checkout. Admin akan membantu membahas detail pesanan dan cara penerimaannya melalui WhatsApp.</p>
+          <p>{pagesDemo
+            ? 'Pilih buket dari katalog contoh untuk mencoba keranjang dan simulasi checkout.'
+            : 'Pilih buket dari katalog dan tambahkan ucapan atau preferensi warna saat checkout. Admin akan membantu membahas detail pesanan dan cara penerimaannya melalui WhatsApp.'}</p>
           <Link className="button button-primary" to="/katalog">Jelajahi katalog</Link>
         </div>
       </section>
@@ -26,6 +28,8 @@ export function About() {
 
 export function Contact() {
   usePageTitle('Kontak')
+
+  if (pagesDemo) return <PageIntro title="Kontak" description="Fitur kontak ditampilkan pada versi toko aktif." />
 
   return (
     <>

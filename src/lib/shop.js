@@ -8,9 +8,10 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 
 export const rupiah = (value) => priceFormatter.format(value)
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
-export const adminNumber = /^[1-9]\d{7,14}$/.test(appConfig.whatsappNumber) ? appConfig.whatsappNumber : ''
+export const pagesDemo = import.meta.env.MODE === 'pages'
+export const adminNumber = !pagesDemo && /^[1-9]\d{7,14}$/.test(appConfig.whatsappNumber) ? appConfig.whatsappNumber : ''
 export const contactUrl = adminNumber ? `https://wa.me/${adminNumber}` : ''
-export const instagramUrl = appConfig.instagramUrl.startsWith('https://') ? appConfig.instagramUrl : ''
+export const instagramUrl = !pagesDemo && appConfig.instagramUrl.startsWith('https://') ? appConfig.instagramUrl : ''
 export const maxQuantity = 99
 
 const dateParts = new Intl.DateTimeFormat('en-CA', {

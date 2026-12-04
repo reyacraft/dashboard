@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { PageIntro, usePageTitle } from '../components/Layout.jsx'
 import { CatalogStatus, EmptyState, Quantity, productPath } from '../components/Products.jsx'
 import { resolveCart, sumCart, useShop } from '../context/ShopContext.jsx'
-import { adminNumber, asset, orderMessage, rupiah, todayInJakarta } from '../lib/shop.js'
+import { adminNumber, asset, orderMessage, pagesDemo, rupiah, todayInJakarta } from '../lib/shop.js'
 
 function EmptyCart() {
   return (
@@ -29,7 +29,7 @@ function Summary({ items, total, showItems = false, children }) {
         </ul>
       )}
       <div className="summary-total"><span>Total produk</span><strong>{rupiah(total)}</strong></div>
-      <p>Admin akan mengonfirmasi ketersediaan, biaya pengiriman, dan pembayaran melalui WhatsApp.</p>
+      <p>{pagesDemo ? 'Total ini digunakan untuk simulasi.' : 'Admin akan mengonfirmasi ketersediaan, biaya pengiriman, dan pembayaran melalui WhatsApp.'}</p>
       {children}
     </aside>
   )
@@ -122,6 +122,32 @@ function Field({ label, name, error, children, optional = false }) {
 }
 
 export function Checkout() {
+  return pagesDemo ? <DemoCheckout /> : <StoreCheckout />
+}
+
+function DemoCheckout() {
+  usePageTitle('Simulasi checkout')
+  const { cart, products, items, total } = useShop()
+  const [completed, setCompleted] = useState(false)
+
+  return (
+    <>
+      <PageIntro title="Simulasi checkout" description="Coba alur pemesanan dengan produk contoh." />
+      <div className="shell order-content">
+        {cart.length === 0 ? <EmptyCart /> : !products ? <CatalogStatus /> : (
+          <Summary items={items} total={total} showItems>
+            {completed
+              ? <p role="status">Simulasi selesai. Keranjang tetap tersedia untuk dicoba lagi.</p>
+              : <button className="button button-primary" type="button" disabled={items.some((item) => !item.available)} onClick={() => setCompleted(true)}>Selesaikan simulasi</button>}
+            <Link className="text-link" to="/keranjang">Kembali ke keranjang</Link>
+          </Summary>
+        )}
+      </div>
+    </>
+  )
+}
+
+function StoreCheckout() {
   usePageTitle('Checkout')
   const { cart, products, items, total, refreshProducts } = useShop()
   const [method, setMethod] = useState('')

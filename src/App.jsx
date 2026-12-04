@@ -6,6 +6,7 @@ import { Home } from './pages/Home.jsx'
 import { Catalog, ProductDetail } from './pages/Catalog.jsx'
 import { Cart, Checkout } from './pages/Order.jsx'
 import { About, Contact } from './pages/Information.jsx'
+import { pagesDemo } from './lib/shop.js'
 
 function NotFound() {
   usePageTitle('Halaman tidak ditemukan')
@@ -29,6 +30,7 @@ export function App() {
     <>
       <Header />
       <main id="konten" tabIndex={-1}>
+        {pagesDemo && <p className="bg-rose-50 px-4 py-2 text-center text-sm">Demo nonkomersial · Checkout simulasi</p>}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/katalog" element={<Catalog />} />
