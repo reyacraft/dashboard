@@ -1,5 +1,5 @@
 export const appConfig = {
-  businessName: 'ReyaFlorist',
+  businessName: 'ReyaCraft',
   whatsappNumber: '6281938159334',
   instagramUrl: '',
   address: '',
