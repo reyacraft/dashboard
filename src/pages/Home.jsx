@@ -32,7 +32,7 @@ export function Home() {
             </div>
           </div>
           <div className="hero-media">
-            <img src={asset('assets/hero.webp')} srcSet={`${asset('assets/hero-small.webp')} 600w, ${asset('assets/hero.webp')} 1080w`} sizes="(max-width: 760px) 100vw, 52vw" alt="Buket mawar dan peony bernuansa blush dengan pita burgundy" width="1080" height="1350" fetchPriority="high" />
+            <img src={asset('assets/buket-satin.webp')} srcSet={`${asset('assets/buket-satin-small.webp')} 600w, ${asset('assets/buket-satin.webp')} 1080w`} sizes="(max-width: 760px) 100vw, 52vw" alt="Buket mawar satin biru dengan balutan navy beraksen emas" width="1080" height="1350" fetchPriority="high" />
             {highlight && (
               <Link className="hero-caption" to={productPath(highlight.slug)}>
                 <span className="caption-icon"><Flower2 size={21} strokeWidth={1.5} /></span>
