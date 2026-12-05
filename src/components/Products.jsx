@@ -3,7 +3,7 @@ import { Banknote, Cookie, Flower2, GraduationCap, Minus, Plus, Search, Sparkles
 import { Link } from 'react-router-dom'
 import { useShop } from '../context/ShopContext.jsx'
 import categories from '../data/categories.json'
-import { asset, colorsFor, maxQuantity, startingPrice } from '../lib/shop.js'
+import { asset, maxQuantity, startingPrice } from '../lib/shop.js'
 
 export const productPath = (slug) => `/katalog/${slug}`
 export const categoryName = (slug) => categories.find((category) => category.slug === slug)?.name ?? 'Buket'
@@ -42,7 +42,7 @@ export function ProductCard({ product }) {
         <p className="product-description">{product.description}</p>
         <div className="product-bottom">
           <strong>{startingPrice(product.price)}</strong>
-          <Link className="product-action text-action" to={path}>{product.is_available && colorsFor(product).length > 0 ? 'Pilih warna' : 'Lihat detail'}</Link>
+          <Link className="product-action text-action" to={path}>{product.is_available ? 'Pilih warna' : 'Lihat detail'}</Link>
         </div>
       </div>
     </article>

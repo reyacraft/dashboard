@@ -20,9 +20,9 @@ function Summary({ items, total, showItems = false, children }) {
       <h2 id="summary-title">Ringkasan pesanan</h2>
       {showItems && (
         <ul className="summary-list">
-          {items.map(({ key, product, option, color, quantity, available, subtotal }) => (
+          {items.map(({ key, product, option, color, bouquetColor, quantity, available, subtotal }) => (
             <li key={key}>
-              <span>{product?.name ?? 'Produk dihapus'}<small>{[option?.name, color, `${quantity} buket`].filter(Boolean).join(' · ')}</small></span>
+              <span>{product?.name ?? 'Produk dihapus'}<small>{[option?.name, color && `Bunga ${color}`, bouquetColor && `Bungkus ${bouquetColor}`, `${quantity} buket`].filter(Boolean).join(' · ')}</small></span>
               <strong>{available ? startingPrice(subtotal) : '—'}</strong>
             </li>
           ))}
@@ -36,9 +36,9 @@ function Summary({ items, total, showItems = false, children }) {
 }
 
 function CartItem({ item, changeItem }) {
-  const { key, product, option, color, quantity, subtotal, available } = item
+  const { key, product, option, color, bouquetColor, quantity, subtotal, available } = item
   const name = product?.name ?? 'Produk dihapus'
-  const label = [name, option?.name, color].filter(Boolean).join(' ')
+  const label = [name, option?.name, color, bouquetColor].filter(Boolean).join(' ')
 
   return (
     <li className="cart-item">
@@ -47,7 +47,7 @@ function CartItem({ item, changeItem }) {
       </div>
       <div className="cart-info">
         <h3>{product ? <Link to={productPath(product.slug)}>{name}</Link> : name}</h3>
-        <p>{[option?.name, color, available ? `${startingPrice(option.price)} / buket` : 'Tidak tersedia'].filter(Boolean).join(' · ')}</p>
+        <p>{[option?.name, color && `Bunga ${color}`, bouquetColor && `Bungkus ${bouquetColor}`, available ? `${startingPrice(option.price)} / buket` : 'Tidak tersedia'].filter(Boolean).join(' · ')}</p>
         {available && <Quantity quantity={quantity} onChange={(value) => changeItem(key, value)} label={`jumlah ${label}`} />}
       </div>
       <div className="cart-end">

@@ -3,10 +3,11 @@ import { ImageOff, Search, ShoppingBag } from 'lucide-react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Breadcrumbs, PageIntro, usePageTitle } from '../components/Layout.jsx'
 import { CatalogStatus, EmptyState, ProductCard, Quantity, categoryName } from '../components/Products.jsx'
+import { bouquetColors } from '../config/category-colors.js'
 import { appConfig } from '../config/app.config.js'
 import { useShop } from '../context/ShopContext.jsx'
 import categories from '../data/categories.json'
-import { asset, colorsFor, optionsFor, startingPrice } from '../lib/shop.js'
+import { asset, flowerColorsFor, optionsFor, startingPrice } from '../lib/shop.js'
 
 const sortOptions = [
   ['featured', 'Rekomendasi'],
@@ -90,16 +91,17 @@ function ProductView({ product }) {
   const [photoIndex, setPhotoIndex] = useState(0)
   const [optionId, setOptionId] = useState('')
   const [color, setColor] = useState('')
+  const [bouquetColor, setBouquetColor] = useState('')
   const [quantity, setQuantity] = useState(1)
   const { addItem } = useShop()
   const navigate = useNavigate()
   const options = optionsFor(product)
   const option = options.find(({ id }) => id === optionId) ?? options[0]
-  const colors = colorsFor(product)
-  const canOrder = colors.length === 0 || colors.includes(color)
+  const colors = flowerColorsFor(product)
+  const canOrder = (colors.length === 0 || colors.includes(color)) && bouquetColors.includes(bouquetColor)
 
   function buyNow() {
-    addItem(product, option, quantity, color, false)
+    addItem(product, option, quantity, color, bouquetColor, false)
     navigate('/checkout')
   }
 
@@ -139,18 +141,24 @@ function ProductView({ product }) {
               )}
               {colors.length > 0 && (
                 <fieldset className="variant-list color-options">
-                  <legend>Warna buket</legend>
+                  <legend>Warna bunga</legend>
                   <div>{colors.map((name) => (
                     <label key={name}><input type="radio" name="color" checked={color === name} onChange={() => setColor(name)} /> <span>{name}</span></label>
                   ))}</div>
                 </fieldset>
               )}
+              <fieldset className="variant-list color-options">
+                <legend>Warna buket (bungkus)</legend>
+                <div>{bouquetColors.map((name) => (
+                  <label key={name}><input type="radio" name="bouquetColor" checked={bouquetColor === name} onChange={() => setBouquetColor(name)} /> <span>{name}</span></label>
+                ))}</div>
+              </fieldset>
               <div className="quantity-group">
                 <span>Jumlah</span>
                 <Quantity label="jumlah pesanan" quantity={quantity} onChange={setQuantity} />
               </div>
               <div className="detail-actions">
-                <button className="button button-secondary" type="button" disabled={!canOrder} onClick={() => addItem(product, option, quantity, color)}><ShoppingBag size={18} /> Tambah ke keranjang</button>
+                <button className="button button-secondary" type="button" disabled={!canOrder} onClick={() => addItem(product, option, quantity, color, bouquetColor)}><ShoppingBag size={18} /> Tambah ke keranjang</button>
                 <button className="button button-primary" type="button" disabled={!canOrder} onClick={buyNow}>Pesan sekarang</button>
               </div>
             </div>

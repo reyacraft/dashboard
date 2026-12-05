@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { asset, colorsFor, maxQuantity, optionsFor } from '../lib/shop.js'
+import { asset, flowerColorsFor, maxQuantity, optionsFor } from '../lib/shop.js'
+import { bouquetColors } from '../config/category-colors.js'
 import categories from '../data/categories.json'
 
 const ShopContext = createContext(null)
 const cartKey = 'florist-shop-cart-v1'
 
-export function itemKey(productId, variantId = '', color = '') {
-  return JSON.stringify([productId, variantId, color])
+export function itemKey(productId, variantId = '', color = '', bouquetColor = '') {
+  return JSON.stringify([productId, variantId, color, bouquetColor])
 }
 
 function readCart() {
@@ -19,11 +20,13 @@ function readCart() {
       if (!Number.isInteger(entry?.product_id) || !Number.isInteger(entry.quantity) || entry.quantity < 1) continue
       const variantId = typeof entry.variant_id === 'string' ? entry.variant_id : ''
       const color = typeof entry.color === 'string' ? entry.color : ''
-      const key = itemKey(entry.product_id, variantId, color)
+      const bouquetColor = typeof entry.bouquet_color === 'string' ? entry.bouquet_color : ''
+      const key = itemKey(entry.product_id, variantId, color, bouquetColor)
       unique.set(key, {
         product_id: entry.product_id,
         variant_id: variantId,
         color,
+        bouquet_color: bouquetColor,
         quantity: Math.min(maxQuantity, entry.quantity + (unique.get(key)?.quantity ?? 0)),
       })
     }
@@ -41,12 +44,15 @@ export function resolveCart(cart, products) {
     const options = product ? optionsFor(product) : []
     const option = entry.variant_id ? options.find(({ id }) => id === entry.variant_id) : options[0]
     const color = entry.color ?? ''
-    const available = Boolean(product?.is_available && option && (!color || colorsFor(product).includes(color)))
+    const bouquetColor = entry.bouquet_color ?? ''
+    const available = Boolean(product?.is_available && option && (!color || flowerColorsFor(product).includes(color))
+      && (!bouquetColor || bouquetColors.includes(bouquetColor)))
     return {
-      key: itemKey(entry.product_id, entry.variant_id, color),
+      key: itemKey(entry.product_id, entry.variant_id, color, bouquetColor),
       product,
       option,
       color,
+      bouquetColor,
       quantity: entry.quantity,
       available,
       subtotal: available ? option.price * entry.quantity : 0,
@@ -107,13 +113,13 @@ export function ShopProvider({ children }) {
     return () => clearTimeout(timer)
   }, [notice])
 
-  function addItem(product, option, quantity, color, showNotice = true) {
-    const colors = colorsFor(product)
-    if (!product.is_available || (colors.length ? !colors.includes(color) : color !== '')) return
-    const key = itemKey(product.id, option.id, color)
+  function addItem(product, option, quantity, color, bouquetColor, showNotice = true) {
+    const colors = flowerColorsFor(product)
+    if (!product.is_available || (colors.length ? !colors.includes(color) : color !== '') || !bouquetColors.includes(bouquetColor)) return
+    const key = itemKey(product.id, option.id, color, bouquetColor)
     setCart((current) => {
-      const existing = current.find((entry) => itemKey(entry.product_id, entry.variant_id, entry.color) === key)
-      if (!existing) return [...current, { product_id: product.id, variant_id: option.id, color, quantity }]
+      const existing = current.find((entry) => itemKey(entry.product_id, entry.variant_id, entry.color, entry.bouquet_color) === key)
+      if (!existing) return [...current, { product_id: product.id, variant_id: option.id, color, bouquet_color: bouquetColor, quantity }]
       return current.map((entry) => entry === existing
         ? { ...entry, quantity: Math.min(maxQuantity, entry.quantity + quantity) }
         : entry)
@@ -123,7 +129,7 @@ export function ShopProvider({ children }) {
 
   function changeItem(key, quantity) {
     setCart((current) => current.flatMap((entry) => {
-      if (itemKey(entry.product_id, entry.variant_id, entry.color) !== key) return [entry]
+      if (itemKey(entry.product_id, entry.variant_id, entry.color, entry.bouquet_color) !== key) return [entry]
       if (quantity < 1) return []
       return [{ ...entry, quantity: Math.min(maxQuantity, quantity) }]
     }))
