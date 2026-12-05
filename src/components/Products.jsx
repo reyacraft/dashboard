@@ -1,9 +1,9 @@
 import { useId } from 'react'
-import { Banknote, Cookie, Flower2, GraduationCap, Minus, Plus, Search, ShoppingBag, Sparkles, Sprout } from 'lucide-react'
+import { Banknote, Cookie, Flower2, GraduationCap, Minus, Plus, Search, Sparkles, Sprout } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useShop } from '../context/ShopContext.jsx'
 import categories from '../data/categories.json'
-import { asset, maxQuantity, optionsFor, rupiah } from '../lib/shop.js'
+import { asset, colorsFor, maxQuantity, startingPrice } from '../lib/shop.js'
 
 export const productPath = (slug) => `/katalog/${slug}`
 export const categoryName = (slug) => categories.find((category) => category.slug === slug)?.name ?? 'Buket'
@@ -28,8 +28,6 @@ export function CategoryCard({ category }) {
 }
 
 export function ProductCard({ product }) {
-  const { addItem } = useShop()
-  const options = optionsFor(product)
   const path = productPath(product.slug)
 
   return (
@@ -43,10 +41,8 @@ export function ProductCard({ product }) {
         <h3><Link to={path}>{product.name}</Link></h3>
         <p className="product-description">{product.description}</p>
         <div className="product-bottom">
-          <strong>{options.length > 1 && <small>Mulai </small>}{rupiah(product.price)}</strong>
-          {product.is_available && options.length === 1
-            ? <button className="product-action" type="button" aria-label={`Tambah ${product.name} ke keranjang`} onClick={() => addItem(product, options[0], 1)}><ShoppingBag size={17} /> <Plus size={13} /></button>
-            : <Link className="product-action text-action" to={path}>{product.is_available ? 'Pilih variasi' : 'Lihat detail'}</Link>}
+          <strong>{startingPrice(product.price)}</strong>
+          <Link className="product-action text-action" to={path}>{product.is_available && colorsFor(product).length > 0 ? 'Pilih warna' : 'Lihat detail'}</Link>
         </div>
       </div>
     </article>

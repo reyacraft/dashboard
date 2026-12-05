@@ -85,7 +85,7 @@ export function Home() {
           </div>
           {contactUrl
             ? <a className="button button-primary" href={contactUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} /> Diskusi via WhatsApp</a>
-            : <Link className="button button-primary" to="/katalog?kategori=custom-bouquet">Lihat buket custom</Link>}
+            : <Link className="button button-primary" to="/katalog">Lihat katalog</Link>}
         </div>
       </section>
     </>

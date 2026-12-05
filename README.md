@@ -22,7 +22,8 @@ npm run preview
 
 - Ubah nama toko, nomor WhatsApp, Instagram, alamat, dan URL publik di [konfigurasi aplikasi](src/config/app.config.js). Nama toko digunakan di navigasi, footer, judul halaman, dan pesan WhatsApp. Nomor admin sudah diisi dengan `6281938159334` dalam format internasional.
 - Edit produk, variasi, harga rupiah, label, dan ketersediaan di [products.json](public/data/products.json). Gunakan `id` dan `slug` yang unik serta pertahankan keduanya saat memperbarui produk yang sudah ada.
-- Edit [categories.json](src/data/categories.json) untuk mengganti kategori. Nilai `category` pada produk harus sesuai dengan `slug` kategori.
+- Katalog aktif menampilkan produk berkategori `bunga-satin` dan `bunga-bulu`. Produk contoh dengan kategori lama tetap tersimpan di JSON. Untuk menampilkan produk baru, isi `category` dengan salah satu slug di [categories.json](src/data/categories.json).
+- Ubah daftar warna tiap kategori di [category-colors.js](src/config/category-colors.js). Angka `price` pada produk dan variasi adalah harga mulai dari. Admin mengonfirmasi harga akhir melalui WhatsApp.
 - Simpan foto WebP di [public/assets/products](public/assets/products). Isi `images` dengan path relatif seperti `assets/products/mawar-blush.webp`, dan deskripsikan fotonya di `image_alt`.
 - Ganti data contoh dan foto ilustrasi dengan katalog toko sebelum publikasi. Setelah itu, atur `exampleCatalog` ke `false`. Isi `siteUrl` dengan URL publik HTTPS untuk mengaktifkan URL kanonis dan gambar Open Graph.
 

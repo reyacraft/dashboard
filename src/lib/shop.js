@@ -1,4 +1,5 @@
 import { appConfig } from '../config/app.config.js'
+import { colorsByCategory } from '../config/category-colors.js'
 
 const priceFormatter = new Intl.NumberFormat('id-ID', {
   style: 'currency',
@@ -7,6 +8,8 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 })
 
 export const rupiah = (value) => priceFormatter.format(value)
+export const startingPrice = (value) => `Mulai dari ${rupiah(value)}`
+export const colorsFor = (product) => colorsByCategory[product.category] ?? []
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 export const pagesDemo = import.meta.env.MODE === 'pages'
 export const adminNumber = !pagesDemo && /^[1-9]\d{7,14}$/.test(appConfig.whatsappNumber) ? appConfig.whatsappNumber : ''
@@ -32,10 +35,11 @@ export function optionsFor(product) {
 
 export function orderMessage({ name, phone, date, time, method, address, notes }, items, total) {
   const dateLabel = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
-  const products = items.flatMap(({ product, option, quantity, subtotal }, index) => [
+  const products = items.flatMap(({ product, option, color, quantity }, index) => [
     `${index + 1}. ${product.name}${option.name ? ` (${option.name})` : ''}`,
     `   Jumlah: ${quantity}`,
-    `   Harga: ${rupiah(option.price)} × ${quantity} = ${rupiah(subtotal)}`,
+    `   Warna: ${color || 'Diskusikan dengan admin'}`,
+    `   Harga per buket: ${startingPrice(option.price)}`,
   ])
 
   return [
@@ -48,7 +52,8 @@ export function orderMessage({ name, phone, date, time, method, address, notes }
     '*PRODUK*',
     ...products,
     '',
-    `*TOTAL PRODUK: ${rupiah(total)}*`,
+    `*PERKIRAAN TOTAL PRODUK: ${startingPrice(total)}*`,
+    'Mohon konfirmasi harga akhir dan ketersediaan warna.',
     '',
     `Tanggal Dibutuhkan: ${dateLabel}`,
     ...(time ? [`Waktu: ${time.replace(':', '.')} WIB`] : []),

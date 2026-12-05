@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { asset, maxQuantity, optionsFor } from '../lib/shop.js'
+import { asset, colorsFor, maxQuantity, optionsFor } from '../lib/shop.js'
+import categories from '../data/categories.json'
 
 const ShopContext = createContext(null)
 const cartKey = 'florist-shop-cart-v1'
 
-export function itemKey(productId, variantId = '') {
-  return JSON.stringify([productId, variantId])
+export function itemKey(productId, variantId = '', color = '') {
+  return JSON.stringify([productId, variantId, color])
 }
 
 function readCart() {
@@ -17,10 +18,12 @@ function readCart() {
     for (const entry of entries) {
       if (!Number.isInteger(entry?.product_id) || !Number.isInteger(entry.quantity) || entry.quantity < 1) continue
       const variantId = typeof entry.variant_id === 'string' ? entry.variant_id : ''
-      const key = itemKey(entry.product_id, variantId)
+      const color = typeof entry.color === 'string' ? entry.color : ''
+      const key = itemKey(entry.product_id, variantId, color)
       unique.set(key, {
         product_id: entry.product_id,
         variant_id: variantId,
+        color,
         quantity: Math.min(maxQuantity, entry.quantity + (unique.get(key)?.quantity ?? 0)),
       })
     }
@@ -37,11 +40,13 @@ export function resolveCart(cart, products) {
     const product = byId.get(entry.product_id)
     const options = product ? optionsFor(product) : []
     const option = entry.variant_id ? options.find(({ id }) => id === entry.variant_id) : options[0]
-    const available = Boolean(product?.is_available && option)
+    const color = entry.color ?? ''
+    const available = Boolean(product?.is_available && option && (!color || colorsFor(product).includes(color)))
     return {
-      key: itemKey(entry.product_id, entry.variant_id),
+      key: itemKey(entry.product_id, entry.variant_id, color),
       product,
       option,
+      color,
       quantity: entry.quantity,
       available,
       subtotal: available ? option.price * entry.quantity : 0,
@@ -69,8 +74,9 @@ export function ShopProvider({ children }) {
       })
       .then((updatedProducts) => {
         if (!Array.isArray(updatedProducts)) throw new Error('Format katalog tidak valid')
-        setProducts(updatedProducts)
-        return updatedProducts
+        const catalog = updatedProducts.filter((product) => categories.some(({ slug }) => slug === product.category))
+        setProducts(catalog)
+        return catalog
       })
       .catch((error) => {
         setCatalogError(true)
@@ -101,12 +107,13 @@ export function ShopProvider({ children }) {
     return () => clearTimeout(timer)
   }, [notice])
 
-  function addItem(product, option, quantity, showNotice = true) {
-    if (!product.is_available) return
-    const key = itemKey(product.id, option.id)
+  function addItem(product, option, quantity, color, showNotice = true) {
+    const colors = colorsFor(product)
+    if (!product.is_available || (colors.length ? !colors.includes(color) : color !== '')) return
+    const key = itemKey(product.id, option.id, color)
     setCart((current) => {
-      const existing = current.find((entry) => itemKey(entry.product_id, entry.variant_id) === key)
-      if (!existing) return [...current, { product_id: product.id, variant_id: option.id, quantity }]
+      const existing = current.find((entry) => itemKey(entry.product_id, entry.variant_id, entry.color) === key)
+      if (!existing) return [...current, { product_id: product.id, variant_id: option.id, color, quantity }]
       return current.map((entry) => entry === existing
         ? { ...entry, quantity: Math.min(maxQuantity, entry.quantity + quantity) }
         : entry)
@@ -116,7 +123,7 @@ export function ShopProvider({ children }) {
 
   function changeItem(key, quantity) {
     setCart((current) => current.flatMap((entry) => {
-      if (itemKey(entry.product_id, entry.variant_id) !== key) return [entry]
+      if (itemKey(entry.product_id, entry.variant_id, entry.color) !== key) return [entry]
       if (quantity < 1) return []
       return [{ ...entry, quantity: Math.min(maxQuantity, quantity) }]
     }))

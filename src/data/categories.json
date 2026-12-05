@@ -1,8 +1,4 @@
 [
-  { "id": 1, "name": "Bunga Segar", "slug": "flower-bouquet", "description": "Buket bunga segar", "theme": "rose", "icon": "flower" },
-  { "id": 2, "name": "Buket Uang", "slug": "money-bouquet", "description": "Hadiah dengan rangkaian uang", "theme": "blush", "icon": "money" },
-  { "id": 3, "name": "Buket Snack", "slug": "snack-bouquet", "description": "Camilan favorit dalam buket", "theme": "peach", "icon": "snack" },
-  { "id": 4, "name": "Wisuda", "slug": "graduation-bouquet", "description": "Hadiah untuk hari kelulusan", "theme": "lilac", "icon": "graduation" },
-  { "id": 5, "name": "Bunga Artifisial", "slug": "artificial-flower", "description": "Rangkaian bunga yang tahan lama", "theme": "sage", "icon": "sprout" },
-  { "id": 6, "name": "Buket Custom", "slug": "custom-bouquet", "description": "Buket sesuai permintaan", "theme": "sand", "icon": "custom" }
+  { "id": 1, "name": "Bunga Satin", "slug": "bunga-satin", "description": "Buket bunga satin", "theme": "rose", "icon": "flower" },
+  { "id": 2, "name": "Bunga Bulu", "slug": "bunga-bulu", "description": "Buket bunga bulu", "theme": "lilac", "icon": "sprout" }
 ]

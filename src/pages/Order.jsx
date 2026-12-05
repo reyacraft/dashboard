@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { PageIntro, usePageTitle } from '../components/Layout.jsx'
 import { CatalogStatus, EmptyState, Quantity, productPath } from '../components/Products.jsx'
 import { resolveCart, sumCart, useShop } from '../context/ShopContext.jsx'
-import { adminNumber, asset, orderMessage, pagesDemo, rupiah, todayInJakarta } from '../lib/shop.js'
+import { adminNumber, asset, orderMessage, pagesDemo, startingPrice, todayInJakarta } from '../lib/shop.js'
 
 function EmptyCart() {
   return (
@@ -20,25 +20,25 @@ function Summary({ items, total, showItems = false, children }) {
       <h2 id="summary-title">Ringkasan pesanan</h2>
       {showItems && (
         <ul className="summary-list">
-          {items.map(({ key, product, option, quantity, available, subtotal }) => (
+          {items.map(({ key, product, option, color, quantity, available, subtotal }) => (
             <li key={key}>
-              <span>{product?.name ?? 'Produk dihapus'}<small>{option?.name ? `${option.name} · ` : ''}{quantity} buket</small></span>
-              <strong>{available ? rupiah(subtotal) : '—'}</strong>
+              <span>{product?.name ?? 'Produk dihapus'}<small>{[option?.name, color, `${quantity} buket`].filter(Boolean).join(' · ')}</small></span>
+              <strong>{available ? startingPrice(subtotal) : '—'}</strong>
             </li>
           ))}
         </ul>
       )}
-      <div className="summary-total"><span>Total produk</span><strong>{rupiah(total)}</strong></div>
-      <p>{pagesDemo ? 'Total ini digunakan untuk simulasi.' : 'Admin akan mengonfirmasi ketersediaan, biaya pengiriman, dan pembayaran melalui WhatsApp.'}</p>
+      <div className="summary-total"><span>Perkiraan total</span><strong>{startingPrice(total)}</strong></div>
+      <p>{pagesDemo ? 'Perkiraan ini digunakan untuk simulasi.' : 'Admin akan mengonfirmasi harga akhir, ketersediaan, dan biaya pengiriman melalui WhatsApp.'}</p>
       {children}
     </aside>
   )
 }
 
 function CartItem({ item, changeItem }) {
-  const { key, product, option, quantity, subtotal, available } = item
+  const { key, product, option, color, quantity, subtotal, available } = item
   const name = product?.name ?? 'Produk dihapus'
-  const label = [name, option?.name].filter(Boolean).join(' ')
+  const label = [name, option?.name, color].filter(Boolean).join(' ')
 
   return (
     <li className="cart-item">
@@ -47,11 +47,11 @@ function CartItem({ item, changeItem }) {
       </div>
       <div className="cart-info">
         <h3>{product ? <Link to={productPath(product.slug)}>{name}</Link> : name}</h3>
-        <p>{option?.name && `${option.name} · `}{available ? `${rupiah(option.price)} / buket` : 'Tidak tersedia'}</p>
+        <p>{[option?.name, color, available ? `${startingPrice(option.price)} / buket` : 'Tidak tersedia'].filter(Boolean).join(' · ')}</p>
         {available && <Quantity quantity={quantity} onChange={(value) => changeItem(key, value)} label={`jumlah ${label}`} />}
       </div>
       <div className="cart-end">
-        <strong>{available ? rupiah(subtotal) : '—'}</strong>
+        <strong>{available ? startingPrice(subtotal) : '—'}</strong>
         <button className="icon-button" type="button" aria-label={`Hapus ${label}`} onClick={() => changeItem(key, 0)}><Trash2 size={18} /></button>
       </div>
     </li>
@@ -192,7 +192,7 @@ function StoreCheckout() {
         return
       }
       if (latest.some((item, index) => item.subtotal !== items[index].subtotal)) {
-        setSendError('Harga buket berubah. Periksa total terbaru lalu tekan tombol pemesanan lagi.')
+        setSendError('Harga awal buket berubah. Periksa perkiraan terbaru lalu tekan tombol pemesanan lagi.')
         return
       }
       const message = orderMessage(order, latest, sumCart(latest))

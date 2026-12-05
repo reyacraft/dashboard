@@ -6,12 +6,12 @@ import { CatalogStatus, EmptyState, ProductCard, Quantity, categoryName } from '
 import { appConfig } from '../config/app.config.js'
 import { useShop } from '../context/ShopContext.jsx'
 import categories from '../data/categories.json'
-import { asset, optionsFor, rupiah } from '../lib/shop.js'
+import { asset, colorsFor, optionsFor, startingPrice } from '../lib/shop.js'
 
 const sortOptions = [
   ['featured', 'Rekomendasi'],
-  ['price-asc', 'Harga terendah'],
-  ['price-desc', 'Harga tertinggi'],
+  ['price-asc', 'Harga awal terendah'],
+  ['price-desc', 'Harga awal tertinggi'],
 ]
 
 export function Catalog() {
@@ -89,14 +89,17 @@ export function Catalog() {
 function ProductView({ product }) {
   const [photoIndex, setPhotoIndex] = useState(0)
   const [optionId, setOptionId] = useState('')
+  const [color, setColor] = useState('')
   const [quantity, setQuantity] = useState(1)
   const { addItem } = useShop()
   const navigate = useNavigate()
   const options = optionsFor(product)
   const option = options.find(({ id }) => id === optionId) ?? options[0]
+  const colors = colorsFor(product)
+  const canOrder = colors.length === 0 || colors.includes(color)
 
   function buyNow() {
-    addItem(product, option, quantity, false)
+    addItem(product, option, quantity, color, false)
     navigate('/checkout')
   }
 
@@ -120,7 +123,8 @@ function ProductView({ product }) {
         <div className="detail-info">
           <Link className="eyebrow" to={`/katalog?kategori=${product.category}`}>{categoryName(product.category)}</Link>
           <h1>{product.name}</h1>
-          <p className="detail-price">{rupiah(option.price)}</p>
+          <p className="detail-price">{startingPrice(option.price)}</p>
+          <p className="example-note">Harga akhir dikonfirmasi oleh admin.</p>
           <p className={`availability ${product.is_available ? 'available' : 'unavailable'}`}>{product.is_available ? 'Tersedia untuk dipesan' : 'Sedang tidak tersedia'}</p>
           <p className="detail-description">{product.details ?? product.description}</p>
           {product.is_available && (
@@ -133,13 +137,21 @@ function ProductView({ product }) {
                   ))}</div>
                 </fieldset>
               )}
+              {colors.length > 0 && (
+                <fieldset className="variant-list color-options">
+                  <legend>Warna buket</legend>
+                  <div>{colors.map((name) => (
+                    <label key={name}><input type="radio" name="color" checked={color === name} onChange={() => setColor(name)} /> <span>{name}</span></label>
+                  ))}</div>
+                </fieldset>
+              )}
               <div className="quantity-group">
                 <span>Jumlah</span>
                 <Quantity label="jumlah pesanan" quantity={quantity} onChange={setQuantity} />
               </div>
               <div className="detail-actions">
-                <button className="button button-secondary" type="button" onClick={() => addItem(product, option, quantity)}><ShoppingBag size={18} /> Tambah ke keranjang</button>
-                <button className="button button-primary" type="button" onClick={buyNow}>Pesan sekarang</button>
+                <button className="button button-secondary" type="button" disabled={!canOrder} onClick={() => addItem(product, option, quantity, color)}><ShoppingBag size={18} /> Tambah ke keranjang</button>
+                <button className="button button-primary" type="button" disabled={!canOrder} onClick={buyNow}>Pesan sekarang</button>
               </div>
             </div>
           )}
