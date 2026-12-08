@@ -30,7 +30,9 @@ export function todayInJakarta() {
 }
 
 export function optionsFor(product) {
-  return product.variants?.length ? product.variants : [{ id: '', name: '', price: product.price }]
+  return product.variants?.length
+    ? product.variants.map((option) => ({ ...option, price: option.price ?? product.price }))
+    : [{ id: '', name: '', price: product.price }]
 }
 
 export function orderMessage({ name, phone, date, time, method, address, notes }, items, total) {

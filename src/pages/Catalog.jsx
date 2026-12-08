@@ -133,7 +133,7 @@ function ProductView({ product }) {
             <div className="detail-options">
               {options.length > 1 && (
                 <fieldset className="variant-list">
-                  <legend>Ukuran buket</legend>
+                  <legend>{product.variant_label ?? 'Ukuran buket'}</legend>
                   <div>{options.map(({ id, name }) => (
                     <label key={id}><input type="radio" name="variant" checked={option.id === id} onChange={() => setOptionId(id)} /> <span>{name}</span></label>
                   ))}</div>

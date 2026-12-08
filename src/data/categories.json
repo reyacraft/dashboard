@@ -1,4 +1,4 @@
 [
   { "id": 1, "name": "Bunga Satin", "slug": "bunga-satin", "description": "Buket bunga satin", "theme": "rose", "icon": "flower" },
-  { "id": 2, "name": "Bunga Bulu", "slug": "bunga-bulu", "description": "Buket bunga bulu", "theme": "lilac", "icon": "sprout" }
+  { "id": 2, "name": "Mini Daisy", "slug": "mini-daisy", "description": "Buket bunga mini daisy", "theme": "lilac", "icon": "sprout" }
 ]

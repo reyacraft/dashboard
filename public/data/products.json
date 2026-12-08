@@ -19,17 +19,31 @@
   },
   {
     "id": 2,
-    "name": "Hari Kelulusan",
-    "slug": "hari-kelulusan",
-    "category": "graduation-bouquet",
-    "price": 145000,
-    "description": "Bunga matahari cerah, wrapping lilac, dan aksen topi toga.",
-    "details": "Bunga matahari menjadi pusat rangkaian ini, dilengkapi aksen topi toga dan pembungkus lilac. Sisipkan nama dan pesan untuk wisudawan melalui catatan pesanan.",
-    "images": ["assets/products/hari-kelulusan.webp"],
-    "image_alt": "Buket wisuda bunga matahari dengan aksen topi toga dan kertas lilac",
+    "name": "Buket Mini Daisy",
+    "slug": "mini-daisy",
+    "category": "mini-daisy",
+    "price": 50000,
+    "description": "Buket mini daisy dengan aksen mutiara, renda dekoratif, dan balutan elegan.",
+    "details": "Bunga mini daisy berbahan kawat bulu dirangkai rapat membentuk rangkaian yang cantik dan bervolume, dihiasi butiran mutiara serta renda dekoratif yang menawan. Balutan kertas premium beraksen emas dan pita satin memberikan kesan elegan dan mewah. Tersedia dalam berbagai pilihan warna, cocok untuk hadiah ulang tahun, wisuda, anniversary, atau kejutan istimewa bagi orang tersayang.",
+    "images": [
+      "assets/products/buket-daisy-collab.png",
+      "assets/products/buket-daisy-kuning-putih.png",
+      "assets/products/buket-daisy-merah-hitam.png",
+      "assets/products/buket-daisy-pink.png",
+      "assets/products/buket-daisy-putih-hitam.png",
+      "assets/products/buket-daisy-ungu-putih.png"
+    ],
+    "image_alt": "Buket mini daisy dengan aksen mutiara, renda dekoratif, dan balutan elegan",
     "is_available": true,
     "is_featured": true,
-    "badge": "Favorit Wisuda"
+    "badge": "Trending Buket",
+    "variant_label": "Jumlah bunga per buket",
+    "variants": [
+      { "id": "5-bunga", "name": "5 bunga" },
+      { "id": "15-bunga", "name": "15 bunga" },
+      { "id": "30-bunga", "name": "30 bunga" },
+      { "id": "50-bunga", "name": "50 bunga" }
+    ]
   },
   {
     "id": 3,
