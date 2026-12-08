@@ -39,10 +39,11 @@
     "badge": "Trending Buket",
     "variant_label": "Jumlah bunga per buket",
     "variants": [
-      { "id": "5-bunga", "name": "5 bunga" },
-      { "id": "15-bunga", "name": "15 bunga" },
-      { "id": "30-bunga", "name": "30 bunga" },
-      { "id": "50-bunga", "name": "50 bunga" }
+      { "id": "1-bunga", "name": "1 bunga", "price": 30000 },
+      { "id": "5-bunga", "name": "5 bunga", "price": 50000 },
+      { "id": "7-bunga", "name": "7 bunga", "price": 60000 },
+      { "id": "10-bunga", "name": "10 bunga", "price": 80000 },
+      { "id": "19-bunga", "name": "19 bunga", "price": 100000 }
     ]
   },
   {
