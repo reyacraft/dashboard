@@ -3,10 +3,9 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { appConfig, siteDescription } from './src/config/app.config.js'
 
-export default defineConfig(({ mode }) => {
-  const pagesDemo = mode === 'pages'
-  const title = `${appConfig.businessName} — ${pagesDemo ? 'Demo katalog buket' : 'Buket bunga & hadiah'}`
-  const canonical = !pagesDemo && appConfig.siteUrl ? new URL(appConfig.siteUrl) : null
+export default defineConfig(() => {
+  const title = `${appConfig.businessName} — Buket bunga & hadiah`
+  const canonical = appConfig.siteUrl ? new URL(appConfig.siteUrl) : null
   if (canonical && !canonical.pathname.endsWith('/')) canonical.pathname += '/'
 
   return {

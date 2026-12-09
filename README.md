@@ -33,9 +33,7 @@ Checkout mengambil katalog terbaru sebelum membuka WhatsApp. Jika harga berubah,
 
 Aplikasi menghasilkan folder statis `dist/` dengan path aset relatif dan routing berbasis hash. Setelah memilih hosting yang mendukung toko aktif, sambungkan repositori GitHub ke penyedia hosting atau unggah hasil build. Gunakan `npm ci` untuk instalasi, `npm run build` sebagai perintah build, dan `dist` sebagai direktori publikasi.
 
-GitHub Pages digunakan untuk demo nonkomersial. Di repositori GitHub, pilih **Settings → Pages → Source → GitHub Actions**. Workflow **Deploy demo to GitHub Pages** akan menjalankan `npm run build:pages` dan memublikasikan isi `dist/` saat ada push ke `main`. Workflow juga bisa dijalankan manual dari tab **Actions**.
-
-Checkout demo adalah simulasi tanpa formulir data pelanggan atau tautan pemesanan. Untuk toko aktif dengan checkout WhatsApp, gunakan `npm run build` dan penyedia hosting yang mendukung toko online. [Batas penggunaan GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+Build lokal dan produksi memakai checkout WhatsApp yang sama. Setelah push ke `main`, workflow **Check production build** menyediakan hasil build sebagai artefak `storefront-*` di tab **Actions**. Publikasikan hasil build tersebut melalui hosting yang mendukung toko online. [Batas penggunaan GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
 ## Foto ilustrasi
 

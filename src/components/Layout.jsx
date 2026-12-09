@@ -3,7 +3,7 @@ import { ChevronRight, Flower2, Instagram, Menu, MessageCircle, Search, Shopping
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { appConfig } from '../config/app.config.js'
 import { useShop } from '../context/ShopContext.jsx'
-import { contactUrl, instagramUrl, pagesDemo } from '../lib/shop.js'
+import { contactUrl, instagramUrl } from '../lib/shop.js'
 
 const navigation = [
   ['/', 'Beranda'],
@@ -74,12 +74,12 @@ export function Footer() {
             <h2>Jelajahi</h2>
             {navigation.slice(1).map(([path, label]) => <Link to={path} key={path}>{label}</Link>)}
           </div>
-          {!pagesDemo && <div className="footer-links">
+          <div className="footer-links">
             <h2>Hubungi kami</h2>
             {contactUrl && <a href={contactUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp</a>}
             {instagramUrl && <a href={instagramUrl} target="_blank" rel="noopener noreferrer"><Instagram size={16} /> Instagram</a>}
             {appConfig.address && <p>{appConfig.address}</p>}
-          </div>}
+          </div>
         </div>
         <div className="footer-bottom">© {new Date().getFullYear()} {appConfig.businessName}</div>
       </div>
