@@ -45,9 +45,9 @@ export function orderMessage({ name, phone, date, time, method, address, notes }
   ])
 
   return [
-    `Halo ${appConfig.businessName}, saya ingin memesan buket.`,
+    `Halo ${appConfig.businessName}, saya ingin berdiskusi tentang pilihan buket berikut.`,
     '',
-    '*DETAIL PEMESANAN*',
+    '*DETAIL PERTANYAAN*',
     `Nama: ${name}`,
     ...(phone ? [`Nomor WhatsApp: ${phone}`] : []),
     '',

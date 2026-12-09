@@ -33,7 +33,7 @@ Checkout mengambil katalog terbaru sebelum membuka WhatsApp. Jika harga berubah,
 
 Aplikasi menghasilkan folder statis `dist/` dengan path aset relatif dan routing berbasis hash. Setelah memilih hosting yang mendukung toko aktif, sambungkan repositori GitHub ke penyedia hosting atau unggah hasil build. Gunakan `npm ci` untuk instalasi, `npm run build` sebagai perintah build, dan `dist` sebagai direktori publikasi.
 
-Build lokal dan produksi memakai checkout WhatsApp yang sama. Setelah push ke `main`, workflow **Check production build** menyediakan hasil build sebagai artefak `storefront-*` di tab **Actions**. Publikasikan hasil build tersebut melalui hosting yang mendukung toko online. [Batas penggunaan GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+Build lokal dan produksi memakai alur yang sama. Untuk GitHub Pages, pilih **Settings → Pages → Source → GitHub Actions**. Workflow **Deploy catalog to GitHub Pages** menjalankan `npm run build` dan memublikasikan `dist/` saat ada push ke `main`. Katalog menampilkan harga mulai dan menyiapkan draf untuk diskusi di WhatsApp. Pelanggan dan admin dapat menyepakati ulang produk dan harga melalui percakapan tersebut.
 
 ## Foto ilustrasi
 

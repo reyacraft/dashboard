@@ -180,7 +180,7 @@ export function Checkout() {
 
   return (
     <>
-      <PageIntro title="Checkout" description="Lengkapi detail pesanan sebelum melanjutkan ke WhatsApp." trail={[[ 'Keranjang', '/keranjang' ], ['Checkout']]} />
+      <PageIntro title="Checkout" description="Siapkan pilihan buket untuk didiskusikan dengan admin di WhatsApp." trail={[[ 'Keranjang', '/keranjang' ], ['Checkout']]} />
       <div className="shell order-content">
         {cart.length === 0 ? <EmptyCart /> : !products ? <CatalogStatus /> : (
           <div className="order-grid checkout-grid">
@@ -210,7 +210,7 @@ export function Checkout() {
               {sendError && <p className="form-alert" role="alert">{sendError}</p>}
               {hasUnavailable && <p className="form-alert">Perbarui pilihan di <Link to="/keranjang">keranjang</Link> untuk melanjutkan.</p>}
               {!adminNumber && <p className="form-alert">Nomor WhatsApp admin belum tersedia.</p>}
-              <button className="button button-primary" type="submit" disabled={sending || hasUnavailable || !adminNumber}><MessageCircle size={19} /> {sending ? 'Memeriksa pesanan…' : 'Pesan via WhatsApp'}</button>
+              <button className="button button-primary" type="submit" disabled={sending || hasUnavailable || !adminNumber}><MessageCircle size={19} /> {sending ? 'Memeriksa pilihan…' : 'Diskusi via WhatsApp'}</button>
               <p className="form-help">Periksa draf pesan di WhatsApp, lalu tekan kirim untuk menghubungi admin.</p>
             </form>
             <Summary items={items} total={total} showItems>
